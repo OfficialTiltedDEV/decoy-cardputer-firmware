@@ -25,6 +25,9 @@ goes forward, `←` back, `Esc` skips. It's shown once. Replay it from **Setting
 | **Bluetooth** | Continuous BLE scan that updates live, with manufacturer names (Apple, Samsung, Google…), RSSI bars and a detail view. `P` pauses, `C` clears. |
 | **IR Remote** | Power codes for common TV brands, "send all" with a progress ring, custom hex codes (NEC / Samsung / Sony / LG) and record-and-replay if you wire up an IR receiver. |
 | **Files** | Read-only browser for the SD card and internal flash, with usage bars, file-type icons, a text viewer with line numbers and a hex viewer for binaries. |
+| **QR Code** | Turn a typed URL or message into a scannable QR code on the screen, with a few presets. |
+| **Torch** | A bright screen in white, warm, red or cyan with brightness steps. |
+| **Clock** | A big settable clock and a stopwatch. Time is kept from power-on, so it resets on reboot. |
 | **Settings** | Brightness slider and key-click toggle (both saved across reboots), replay of the welcome tour, an About page (chip, flash, PSRAM, heap, battery, MAC, uptime) and reboot. |
 
 ## Controls
@@ -35,7 +38,7 @@ goes forward, `←` back, `Esc` skips. It's shown once. Replay it from **Setting
 | `,` `/` | left / right (carousel, page, adjust) |
 | `Enter` | open / select |
 | `` ` `` (Esc) or `Del` | back |
-| `1`–`5` | jump to an app on the home screen |
+| `1`–`8` | jump to an app on the home screen |
 
 Holding a direction key auto-repeats.
 
@@ -119,7 +122,7 @@ src/launcher.cpp        carousel, boot animation, welcome tour (hardware-free)
 src/ui.{h,cpp}          theme, components, icons, list view (hardware-free)
 src/input.{h,cpp}       keyboard → navigation events, key repeat, key click
 src/settings.{h,cpp}    persisted settings (NVS)
-src/apps/*.cpp          WiFi, Bluetooth, IR, Files, Settings
+src/apps/*.cpp          WiFi, Bluetooth, IR, Files, QR, Torch, Clock, Settings
 tools/preview/          PC renderer for screenshots
 site/                   web installer page (GitHub Pages)
 tools/build_site.sh     assembles the installer site; tools/merge_bin.sh makes the image

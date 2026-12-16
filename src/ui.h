@@ -29,7 +29,8 @@ constexpr uint16_t BAD       = ROSE;
 
 enum class Icon : uint8_t {
   Wifi, Bluetooth, Remote, Folder, Gear, File, FileText, Image, Sd, Chip,
-  Sun, Speaker, Info, Power, Tv, Hex, Record, Lock, Unlock, Play, Bolt
+  Sun, Speaker, Info, Power, Tv, Hex, Record, Lock, Unlock, Play, Bolt,
+  Clock, Qr
 };
 
 namespace ui {

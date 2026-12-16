@@ -20,4 +20,7 @@ void app_ble();
 void app_ir();
 void app_files();
 void app_settings();
+void app_qr();
+void app_torch();
+void app_clock();
 void run_intro();   // welcome tour (main.cpp)

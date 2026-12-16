@@ -10,6 +10,9 @@ static const App kApps[] = {
     {"Bluetooth", "Discover BLE devices", Icon::Bluetooth, C::INDIGO, app_ble},
     {"IR Remote", "TV power, hex codes, replay", Icon::Remote, C::ROSE, app_ir},
     {"Files", "Browse SD card & flash", Icon::Folder, C::AMBER, app_files},
+    {"QR Code", "Make a QR from text or a URL", Icon::Qr, C::INDIGO, app_qr},
+    {"Torch", "Turn the screen into a light", Icon::Sun, C::AMBER, app_torch},
+    {"Clock", "Clock and stopwatch", Icon::Clock, C::EMERALD, app_clock},
     {"Settings", "Display, sound, device info", Icon::Gear, C::EMERALD, app_settings},
 };
 static constexpr int kNumApps = sizeof(kApps) / sizeof(kApps[0]);

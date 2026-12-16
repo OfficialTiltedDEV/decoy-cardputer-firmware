@@ -79,12 +79,20 @@ void detail(const Net& n) {
 
 void app_wifi() {
   const uint16_t A = C::CYAN;
+  // Bring the radio up cleanly. The first scan on the ADV often comes back
+  // empty if it starts before the modem has settled, so we disable modem
+  // sleep, give it a moment, and auto-retry a couple of times below.
+  WiFi.persistent(false);
   WiFi.mode(WIFI_STA);
-  WiFi.disconnect();
+  WiFi.setSleep(false);
+  WiFi.disconnect(false, true);
+  delay(120);
   std::vector<Net> nets;
   List list;
   list.accent = A;
   bool scanning = true;
+  int attempt = 1;
+  const int kMaxAttempts = 3;
   uint32_t scanStart = millis();
   WiFi.scanNetworks(true, true);
 
@@ -92,7 +100,16 @@ void app_wifi() {
     sys::frame();
     if (scanning) {
       int r = WiFi.scanComplete();
-      if (r >= 0 || r == WIFI_SCAN_FAILED) {
+      bool done = r >= 0 || r == WIFI_SCAN_FAILED;
+      // An empty or failed early scan is common; try again before giving up.
+      if (done && r <= 0 && attempt < kMaxAttempts) {
+        WiFi.scanDelete();
+        ++attempt;
+        scanStart = millis();
+        WiFi.scanNetworks(true, true);
+        done = false;
+      }
+      if (done) {
         scanning = false;
         nets.clear();
         for (int i = 0; i < r; ++i)
@@ -115,6 +132,7 @@ void app_wifi() {
     if (e.k == K::Ok && !nets.empty()) detail(nets[list.sel]);
     if (e.k == K::Char && (e.c == 'r' || e.c == 'R') && !scanning) {
       scanning = true;
+      attempt = 1;
       scanStart = millis();
       WiFi.scanNetworks(true, true);
     }
@@ -136,7 +154,9 @@ void app_wifi() {
         cv.drawString("Scanning", W / 2, cy + 24);
         cv.setFont(&fonts::Font0);
         cv.setTextColor(C::TEXT_DIM);
-        cv.drawString(String((millis() - scanStart) / 1000.0f, 1) + " s", W / 2, cy + 40);
+        String s = String((millis() - scanStart) / 1000.0f, 1) + " s";
+        if (attempt > 1) s += "   try " + String(attempt) + "/" + String(kMaxAttempts);
+        cv.drawString(s, W / 2, cy + 40);
       } else {
         emptyState(Icon::Wifi, "No networks found", "press R to scan again", A);
       }

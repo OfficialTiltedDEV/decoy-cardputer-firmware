@@ -331,6 +331,33 @@ void icon(Icon ic, int cx, int cy, int s, uint16_t c, uint16_t bg) {
       cv.fillTriangle(cx - s / 10, cy - s / 6, cx + s / 2, cy - s / 6, cx - s / 4, cy + s, c);
       break;
     }
+    case Icon::Clock: {
+      int r = s * 9 / 10;
+      cv.fillSmoothCircle(cx, cy, r, c);
+      cv.fillSmoothCircle(cx, cy, r - (int)(t * 1.4f) - 1, bg);
+      wideLine(cx, cy, cx, cy - r * 55 / 100, t * 0.9f, c);         // minute hand
+      wideLine(cx, cy, cx + r * 42 / 100, cy + r * 20 / 100, t * 0.9f, c);  // hour hand
+      cv.fillSmoothCircle(cx, cy, (int)t, c);
+      break;
+    }
+    case Icon::Qr: {
+      int g = s * 16 / 10;            // grid span
+      int x = cx - g / 2, y = cy - g / 2;
+      int u = g / 4;                  // module size
+      // three finder squares
+      for (int k = 0; k < 3; ++k) {
+        int fx = x + (k == 1 ? g - u * 2 : 0);
+        int fy = y + (k == 2 ? g - u * 2 : 0);
+        cv.fillRect(fx, fy, u * 2 - 1, u * 2 - 1, c);
+        cv.fillRect(fx + (u > 2 ? 1 : 1), fy + 1, u * 2 - 3, u * 2 - 3, bg);
+        cv.fillRect(fx + u - u / 2, fy + u - u / 2, u - (u > 2 ? 1 : 0), u - (u > 2 ? 1 : 0), c);
+      }
+      // a few scattered modules
+      cv.fillRect(x + g - u + 1, y + g - u + 1, u - 1, u - 1, c);
+      cv.fillRect(cx, cy, 2, 2, c);
+      cv.fillRect(x + g - u / 2, cy - u / 2, 2, 2, c);
+      break;
+    }
   }
 }
 

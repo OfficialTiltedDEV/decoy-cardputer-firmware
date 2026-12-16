@@ -16,14 +16,21 @@ void app_ble() {}
 void app_ir() {}
 void app_files() {}
 void app_settings() {}
+void app_qr() {}
+void app_torch() {}
+void app_clock() {}
 
 static const App kApps[] = {
     {"WiFi", "Scan nearby networks", Icon::Wifi, C::CYAN, app_wifi},
     {"Bluetooth", "Discover BLE devices", Icon::Bluetooth, C::INDIGO, app_ble},
     {"IR Remote", "TV power, hex codes, replay", Icon::Remote, C::ROSE, app_ir},
     {"Files", "Browse SD card & flash", Icon::Folder, C::AMBER, app_files},
+    {"QR Code", "Make a QR from text or a URL", Icon::Qr, C::INDIGO, app_qr},
+    {"Torch", "Turn the screen into a light", Icon::Sun, C::AMBER, app_torch},
+    {"Clock", "Clock and stopwatch", Icon::Clock, C::EMERALD, app_clock},
     {"Settings", "Display, sound, device info", Icon::Gear, C::EMERALD, app_settings},
 };
+static constexpr int kN = sizeof(kApps) / sizeof(kApps[0]);
 
 static void save(const char* name) {
   FILE* f = fopen(name, "wb");
@@ -264,6 +271,49 @@ static void rebootConfirm() {
   hints({{"\x11\x10", "choose"}, {"OK", "confirm"}, {"ESC", "cancel"}});
 }
 
+static void qrScreen() {
+  const uint16_t A = C::INDIGO;
+  const char* text = "https://officialtilteddev.github.io/decoy-cardputer-firmware/";
+  background();
+  int side = BOTTOM - TOP - 20;
+  int qx = (W - side) / 2, qy = TOP + 2;
+  cv.fillSmoothRoundRect(qx - 4, qy - 1, side + 8, side + 2, 5, C::TEXT);
+  cv.qrcode(text, qx, qy, side, 4);
+  cv.setFont(&fonts::Font0); cv.setTextDatum(top_center); cv.setTextColor(C::TEXT_DIM);
+  cv.drawString(ellipsize(text, W - 20), W / 2, BOTTOM - 14);
+  hints({{"ESC", "back"}});
+}
+
+static void torchScreen() {
+  cv.fillScreen(C::rgb(255, 214, 150));
+  uint16_t ink = C::rgb(40, 40, 40);
+  cv.setFont(&fonts::Font0); cv.setTextDatum(bottom_center); cv.setTextColor(ink);
+  cv.drawString("OK off    up/down brightness", W / 2, H - 15);
+  cv.drawString("left/right colour    ESC back", W / 2, H - 4);
+  cv.setTextDatum(top_right); cv.setTextColor(C::rgb(60, 60, 60));
+  cv.drawString("Warm  75%", W - 6, 4);
+}
+
+static void clockScreen() {
+  const uint16_t A = C::EMERALD;
+  background();
+  statusBar("Clock", A);
+  cv.setFont(&fonts::Orbitron_Light_32); cv.setTextDatum(middle_center); cv.setTextColor(C::TEXT);
+  cv.drawString("09:24", W / 2, TOP + 34);
+  cv.setFont(&fonts::DejaVu18); cv.setTextColor(A); cv.drawString(":47", W / 2, TOP + 66);
+  hints({{"any key", "back"}});
+}
+
+static void stopwatchScreen() {
+  const uint16_t A = C::EMERALD;
+  background();
+  statusBar("Stopwatch", A, "RUN");
+  cv.setFont(&fonts::Orbitron_Light_32); cv.setTextDatum(middle_center); cv.setTextColor(A);
+  cv.drawString("1:08.3", W / 2, TOP + 36);
+  progressRing(W / 2, TOP + 36, 44, 0.3f, blend(A, C::BG2, 120), 2);
+  hints({{"OK", "stop"}, {"R", "reset"}, {"ESC", "back"}});
+}
+
 int main() {
   init(nullptr);
   battery = 82;
@@ -272,14 +322,23 @@ int main() {
     char nm[32];
     for (int i = 0; i < 6; ++i) { drawSplash(ts[i]); snprintf(nm, sizeof nm, "boot_%d.ppm", i); save(nm); }
     for (int p = 0; p < kIntroPages; ++p) {
-      drawIntro(kApps, 5, p, 0, 600); snprintf(nm, sizeof nm, "tour_%d.ppm", p); save(nm);
+      drawIntro(kApps, kN, p, 0, 600); snprintf(nm, sizeof nm, "tour_%d.ppm", p); save(nm);
     }
     return 0;
   }
+  if (getenv("NEW")) {
+    drawLauncher(kApps, kN, 4); save("n0_home_qr.ppm");
+    drawLauncher(kApps, kN, 6); save("n1_home_clock.ppm");
+    qrScreen(); save("n2_qr.ppm");
+    torchScreen(); save("n3_torch.ppm");
+    clockScreen(); save("n4_clock.ppm");
+    stopwatchScreen(); save("n5_stopwatch.ppm");
+    return 0;
+  }
   drawSplash(1.0f); save("00_splash.ppm");
-  drawLauncher(kApps, 5, 0); save("01_home_wifi.ppm");
-  drawLauncher(kApps, 5, 2); save("02_home_ir.ppm");
-  drawLauncher(kApps, 5, 3.45f); save("03_home_sliding.ppm");
+  drawLauncher(kApps, kN, 0); save("01_home_wifi.ppm");
+  drawLauncher(kApps, kN, 2); save("02_home_ir.ppm");
+  drawLauncher(kApps, kN, 3.45f); save("03_home_sliding.ppm");
   wifiList(); save("04_wifi.ppm");
   wifiDetail(); save("05_wifi_detail.ppm");
   bleList(); toast("5 devices", C::GOOD); present(); save("06_ble.ppm");
