@@ -29,7 +29,13 @@ void frame() {
 void setup() {
   auto cfg = M5.config();
   M5Cardputer.begin(cfg, true);
-  M5Cardputer.Display.setRotation(DISPLAY_ROTATION);
+  auto& lcd = M5Cardputer.Display;
+#if DISPLAY_ROTATION >= 0
+  lcd.setRotation(DISPLAY_ROTATION);
+#endif
+  // The UI is drawn for a 240x135 landscape screen. If the panel reports
+  // portrait, turn it a quarter so the frame isn't drawn sideways.
+  if (lcd.width() < lcd.height()) lcd.setRotation((lcd.getRotation() + 3) & 3);
   settings::load();
   settings::applyBrightness();
   M5Cardputer.Speaker.setVolume(60);

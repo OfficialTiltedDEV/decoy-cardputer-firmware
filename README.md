@@ -92,7 +92,7 @@ values and have **not** been verified on the ADV:
 - SD: SCK 40, MISO 39, MOSI 14, CS 12
 - IR LED: GPIO 44
 - IR receiver (optional, for record/replay): GPIO 1 on the Grove port. Set `IR_RX_PIN` to `-1` if you have none.
-- Display rotation `1`
+- Display rotation: the M5GFX board default (`DISPLAY_ROTATION -1`). On a real ADV, v0.2.0 forced rotation `1` and the picture came out sideways. v0.2.1 keeps the default and is not yet confirmed on hardware.
 
 The build assumes 8 MB flash and no PSRAM. Settings → About shows the real values on the device.
 
