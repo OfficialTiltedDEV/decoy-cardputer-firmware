@@ -47,6 +47,25 @@ arcs, wide lines). Fonts are FreeSans Bold for headings, DejaVu for list titles 
 pixel font for small labels. Each app has its own accent colour, which tints the status bar,
 selection highlight, scrollbar and icons. The whole kit is in `src/ui.h` / `src/ui.cpp`.
 
+## Install from your browser
+
+**https://officialtilteddev.github.io/decoy-cardputer-firmware/**
+
+Open the page in Chrome, Edge or Opera on a computer, plug in the Cardputer ADV over USB-C and
+click **Install**. It uses [ESP Web Tools](https://esphome.github.io/esp-web-tools/) to flash a
+single merged image over Web Serial. If the Cardputer isn't listed, hold **G0** while plugging it in.
+
+The page lives in [`site/`](site/). On every push to `main`, the
+[`Web installer`](.github/workflows/installer.yml) workflow builds the firmware, merges it into
+one image (`tools/merge_bin.sh`), assembles the site (`tools/build_site.sh`) and deploys it to
+GitHub Pages. The merged `decoy.bin` is also attached to each run as an artifact.
+
+To try the page locally after `pio run`:
+
+```sh
+tools/build_site.sh _site && python3 -m http.server -d _site 8000   # open http://localhost:8000
+```
+
 ## Build and flash
 
 Requires [PlatformIO](https://platformio.org/) (VS Code extension or `pip install platformio`).
@@ -102,6 +121,9 @@ src/input.{h,cpp}       keyboard → navigation events, key repeat, key click
 src/settings.{h,cpp}    persisted settings (NVS)
 src/apps/*.cpp          WiFi, Bluetooth, IR, Files, Settings
 tools/preview/          PC renderer for screenshots
+site/                   web installer page (GitHub Pages)
+tools/build_site.sh     assembles the installer site; tools/merge_bin.sh makes the image
+.github/workflows/      builds firmware and deploys the installer
 ```
 
 ## Adding an app
