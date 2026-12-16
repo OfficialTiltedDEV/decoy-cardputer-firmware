@@ -271,6 +271,87 @@ static void rebootConfirm() {
   hints({{"\x11\x10", "choose"}, {"OK", "confirm"}, {"ESC", "cancel"}});
 }
 
+static void bleInspect() {
+  const uint16_t A = C::CYAN;
+  struct F { const char* type; const char* name; const char* val; } f[] = {
+      {"01", "Flags", "0x06"},
+      {"FF", "Manufacturer data", "Apple  0C 0E 08 10 ..."},
+      {"09", "Complete name", "\"Galaxy Watch5\""},
+      {"03", "16-bit UUIDs", "FE 9F"},
+      {"0A", "TX power level", "-21 dBm"},
+  };
+  background();
+  statusBar("Raw AD", A, "31 B");
+  const int rowH = 22;
+  for (int i = 0; i < 4; ++i) {   // 4 fit; the real view scrolls the rest
+    int y = TOP + 3 + i * rowH;
+    cv.fillSmoothRoundRect(3, y, W - 10, rowH - 2, 6, C::SURFACE);
+    chip(8, y + 2, f[i].type, C::BG, A);
+    cv.setFont(&fonts::Font0); cv.setTextDatum(top_left); cv.setTextColor(C::TEXT_DIM);
+    cv.drawString(f[i].name, 30, y + 3);
+    cv.setFont(&fonts::DejaVu12); cv.setTextColor(C::TEXT);
+    cv.drawString(f[i].val, 30, y + 11);
+  }
+  hints({{"\x18\x19", "scroll"}, {"OK", "back"}});
+}
+
+static void bleLogging() {
+  struct D { const char* t; const char* sub; int rssi; } d[] = {
+      {"AirPods Pro", "Apple  \xf8  5e:21:9a:c0:11:7d", -51}, {"Galaxy Watch5", "Samsung  \xf8  e4:7d:bd:02:9c:3a", -63},
+      {"Apple device", "Apple  \xf8  71:3f:08:aa:41:c2", -70}, {"MX Keys", "d1:a8:33:5b:e0:19", -77}};
+  background();
+  statusBar("Bluetooth", C::INDIGO, "4");
+  busy(C::INDIGO);
+  chip(W - 108, 4, "REC", C::BG, C::BAD);
+  cv.fillSmoothCircle(W - 108 - 6, 9, 2, C::BAD);
+  List l; l.accent = C::INDIGO; l.count = 4; l.sel = 0; settle(l);
+  l.draw([&](int i, int x, int y, int w, int h, bool sel) {
+    row(x, y, w, h, sel, Icon::Bluetooth, C::INDIGO, d[i].t, d[i].sub, "", 0, 26);
+    signalBars(x + w - 22, y + 4, d[i].rssi, rssiColor(d[i].rssi));
+    cv.setFont(&fonts::Font0); cv.setTextDatum(top_right); cv.setTextColor(C::TEXT_FAINT);
+    cv.drawString(String(d[i].rssi), x + w - 7, y + 15);
+  });
+  hints({{"\x18\x19", "move"}, {"OK", "info"}, {"P", "pause"}, {"L", "stop log"}});
+}
+
+static void beaconBroadcast() {
+  const uint16_t A = C::INDIGO;
+  background();
+  statusBar("iBeacon", A, "ON AIR");
+  int cx = W / 2, cy = TOP + 28;
+  for (int i = 0; i < 3; ++i) {
+    float p = i * 0.33f + 0.1f;
+    int r = 10 + (int)(26 * p);
+    cv.fillArc(cx, cy, r - 2, r, 0, 360, blend(C::BG2, A, (uint8_t)(150 * (1 - p))));
+  }
+  cv.fillSmoothCircle(cx, cy, 11, A);
+  icon(Icon::Bluetooth, cx, cy, 6, C::BG, A);
+  int y = cy + 26;
+  cv.fillSmoothRoundRect(10, y, W - 20, 50, 8, C::SURFACE);
+  const char* lines[] = {"UUID   DEC01ADE-0000-...34FB", "Major 1   Minor 7", "Power -59 dBm"};
+  cv.setFont(&fonts::Font0); cv.setTextDatum(top_left);
+  for (int i = 0; i < 3; ++i) {
+    cv.setTextColor(i == 0 ? C::TEXT : C::TEXT_DIM);
+    cv.drawString(lines[i], 18, y + 6 + i * 13);
+  }
+  hints({{"OK", "stop"}, {"ESC", "back"}});
+}
+
+static void beaconMenu() {
+  const uint16_t A = C::INDIGO;
+  struct It { Icon ic; const char* t; const char* s; } it[] = {
+      {Icon::Bluetooth, "iBeacon", "Apple-style UUID beacon"},
+      {Icon::Hex, "Eddystone URL", "Broadcast a web link"},
+      {Icon::FileText, "Named node", "A plain named advertiser"}};
+  background();
+  statusBar("BLE Beacon", A);
+  List l; l.accent = A; l.count = 3; l.sel = 0; settle(l);
+  l.draw([&](int i, int x, int y, int w, int h, bool sel) {
+    row(x, y, w, h, sel, it[i].ic, A, it[i].t, it[i].s, sel ? ">" : "", A);
+  });
+  hints({{"\x18\x19", "move"}, {"OK", "broadcast"}, {"ESC", "home"}});
+}
+
 static void qrScreen() {
   const uint16_t A = C::INDIGO;
   const char* text = "https://officialtilteddev.github.io/decoy-cardputer-firmware/";
@@ -324,6 +405,13 @@ int main() {
     for (int p = 0; p < kIntroPages; ++p) {
       drawIntro(kApps, kN, p, 0, 600); snprintf(nm, sizeof nm, "tour_%d.ppm", p); save(nm);
     }
+    return 0;
+  }
+  if (getenv("BLE")) {
+    beaconMenu(); save("b0_beacon_menu.ppm");
+    beaconBroadcast(); save("b1_beacon_onair.ppm");
+    bleInspect(); save("b2_inspect.ppm");
+    bleLogging(); save("b3_logging.ppm");
     return 0;
   }
   if (getenv("NEW")) {

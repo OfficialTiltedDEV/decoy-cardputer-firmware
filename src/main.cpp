@@ -8,6 +8,7 @@
 static const App kApps[] = {
     {"WiFi", "Scan nearby networks", Icon::Wifi, C::CYAN, app_wifi},
     {"Bluetooth", "Discover BLE devices", Icon::Bluetooth, C::INDIGO, app_ble},
+    {"BLE Beacon", "Broadcast one test beacon", Icon::Bluetooth, C::INDIGO, app_beacon},
     {"IR Remote", "TV power, hex codes, replay", Icon::Remote, C::ROSE, app_ir},
     {"Files", "Browse SD card & flash", Icon::Folder, C::AMBER, app_files},
     {"QR Code", "Make a QR from text or a URL", Icon::Qr, C::INDIGO, app_qr},

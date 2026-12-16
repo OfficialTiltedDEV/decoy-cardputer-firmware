@@ -23,4 +23,5 @@ void app_settings();
 void app_qr();
 void app_torch();
 void app_clock();
+void app_beacon();
 void run_intro();   // welcome tour (main.cpp)

@@ -74,7 +74,7 @@ void drawLauncher(const App* apps, int n, float pos) {
       dx += 8;
     }
   }
-  hints({{"\x11 \x10", "browse"}, {"OK", "open"}, {"1-8", "jump"}});
+  hints({{"\x11 \x10", "browse"}, {"OK", "open"}, {"1-9", "jump"}});
 }
 
 // ------------------------------------------------------------------ boot intro

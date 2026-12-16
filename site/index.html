@@ -243,8 +243,8 @@
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">What's inside</div>
-      <h2>Eight tools, one carousel.</h2>
-      <p>All of them listen or act only on your own devices. There's no deauthing, jamming or spoofing.</p>
+      <h2>Nine tools, one carousel.</h2>
+      <p>All of them listen, inspect, or broadcast a single beacon from this device. There's no deauthing, jamming, or advert spam that floods other people's phones.</p>
     </div>
     <div class="apps">
       <div class="app" style="--c:var(--cyan)">
@@ -253,7 +253,11 @@
       </div>
       <div class="app" style="--c:var(--indigo)">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></div>
-        <h3>Bluetooth</h3><p>Discover BLE devices around you, with maker names and signal strength.</p>
+        <h3>Bluetooth</h3><p>Discover BLE devices, inspect their raw advertising packets, and log them to the SD card.</p>
+      </div>
+      <div class="app" style="--c:var(--indigo)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></div>
+        <h3>BLE Beacon</h3><p>Broadcast one iBeacon, Eddystone URL, or named advertiser to test your own scanners.</p>
       </div>
       <div class="app" style="--c:var(--rose)">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="9" width="8" height="13" rx="3"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><path d="M8.5 5.5a5 5 0 0 1 7 0"/><path d="M6 3a9 9 0 0 1 12 0"/></svg></div>
@@ -347,6 +351,8 @@
     { src: "img/home.png", cap: "Home carousel", glow: "#38bdf8", keys: ["/"] },
     { src: "img/wifi.png", cap: "WiFi scanner", glow: "#38bdf8", keys: ["ok"] },
     { src: "img/ble.png", cap: "Bluetooth devices", glow: "#8b94ff", keys: ["."] },
+    { src: "img/ble-inspect.png", cap: "Advertising inspector", glow: "#38bdf8", keys: ["ok"] },
+    { src: "img/beacon.png", cap: "BLE beacon", glow: "#8b94ff", keys: ["ok"] },
     { src: "img/ir-custom.png", cap: "IR custom code", glow: "#fb7185", keys: ["2", "0", "d", "f"] },
     { src: "img/files.png", cap: "Storage", glow: "#fbbf24", keys: [";"] },
     { src: "img/qr.png", cap: "QR code", glow: "#8b94ff", keys: ["ok"] },
@@ -398,9 +404,10 @@
 
   // ---- gallery ----
   const GALLERY = [
-    ["img/home-ir.png", "Home carousel"], ["img/tour-keys.png", "Welcome tour"], ["img/wifi-detail.png", "Network details"],
-    ["img/ir-sendall.png", "IR send all"], ["img/qr.png", "QR code"], ["img/torch.png", "Torch"],
-    ["img/stopwatch.png", "Stopwatch"], ["img/text.png", "Text viewer"], ["img/settings.png", "Settings"],
+    ["img/home-ir.png", "Home carousel"], ["img/ble-inspect.png", "Advertising inspector"], ["img/beacon.png", "BLE beacon"],
+    ["img/wifi-detail.png", "Network details"], ["img/ble-log.png", "BLE logging to SD"], ["img/ir-sendall.png", "IR send all"],
+    ["img/qr.png", "QR code"], ["img/torch.png", "Torch"], ["img/stopwatch.png", "Stopwatch"],
+    ["img/tour-keys.png", "Welcome tour"], ["img/text.png", "Text viewer"], ["img/settings.png", "Settings"],
   ];
   const gal = document.getElementById("gallery");
   GALLERY.forEach(([src, cap]) => {

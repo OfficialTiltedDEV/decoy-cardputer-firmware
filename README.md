@@ -22,7 +22,8 @@ goes forward, `←` back, `Esc` skips. It's shown once. Replay it from **Setting
 | App | What it does |
 |---|---|
 | **WiFi** | Async scan with a live spinner, networks sorted by signal, signal bars, a detail view with a signal gauge, BSSID, channel/band and security. `R` rescans. |
-| **Bluetooth** | Continuous BLE scan that updates live, with manufacturer names (Apple, Samsung, Google…), RSSI bars and a detail view. `P` pauses, `C` clears. |
+| **Bluetooth** | Continuous BLE scan with manufacturer names, RSSI bars and a detail view. Press `OK` on a device to **inspect its raw advertising packet** field by field (flags, UUIDs, manufacturer data, TX power). `L` logs every device seen to a CSV on the SD card. `P` pauses. |
+| **BLE Beacon** | Broadcast a single advertisement at a normal rate: an iBeacon, an Eddystone URL, or a plain named node. For testing your own scanners and learning how advertising data is built — it is not a spammer, it sends one steady payload. |
 | **IR Remote** | Power codes for common TV brands, "send all" with a progress ring, custom hex codes (NEC / Samsung / Sony / LG) and record-and-replay if you wire up an IR receiver. |
 | **Files** | Read-only browser for the SD card and internal flash, with usage bars, file-type icons, a text viewer with line numbers and a hex viewer for binaries. |
 | **QR Code** | Turn a typed URL or message into a scannable QR code on the screen, with a few presets. |
@@ -38,7 +39,7 @@ goes forward, `←` back, `Esc` skips. It's shown once. Replay it from **Setting
 | `,` `/` | left / right (carousel, page, adjust) |
 | `Enter` | open / select |
 | `` ` `` (Esc) or `Del` | back |
-| `1`–`8` | jump to an app on the home screen |
+| `1`–`9` | jump to an app on the home screen |
 
 Holding a direction key auto-repeats.
 
@@ -122,7 +123,8 @@ src/launcher.cpp        carousel, boot animation, welcome tour (hardware-free)
 src/ui.{h,cpp}          theme, components, icons, list view (hardware-free)
 src/input.{h,cpp}       keyboard → navigation events, key repeat, key click
 src/settings.{h,cpp}    persisted settings (NVS)
-src/apps/*.cpp          WiFi, Bluetooth, IR, Files, QR, Torch, Clock, Settings
+src/apps/*.cpp          WiFi, Bluetooth (+ AD inspector, SD log),
+                        BLE beacon, IR, Files, QR, Torch, Clock, Settings
 tools/preview/          PC renderer for screenshots
 site/                   web installer page (GitHub Pages)
 tools/build_site.sh     assembles the installer site; tools/merge_bin.sh makes the image

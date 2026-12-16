@@ -5,7 +5,7 @@
 // relying on SD or IR.
 // ---------------------------------------------------------------------------
 #define FW_NAME     "Decoy"
-#define FW_VERSION  "0.3.0"
+#define FW_VERSION  "0.4.0"
 
 // microSD (SPI)
 #define SD_SCK_PIN   40
