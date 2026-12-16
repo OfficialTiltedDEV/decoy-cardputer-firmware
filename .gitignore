@@ -1,0 +1,5 @@
+.pio/
+.vscode/
+tools/preview/obj/
+tools/preview/out/
+tools/preview/intro/
